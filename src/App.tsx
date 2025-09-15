@@ -17,6 +17,13 @@ import { DatePicker } from './components/ui/date-picker'
 
 const API_URL = "https://assign-server.vlocitize.workers.dev/assignments"
 
+function toLocalDateString(date: Date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 interface Assignment {
   id: number
   title: string
@@ -288,7 +295,7 @@ export default function AssignmentBoard() {
                       <Label htmlFor="due_date">Due Date</Label>
                       <DatePicker
                         date={newAssignment.due_date ? new Date(newAssignment.due_date) : undefined}
-                        setDate={(date) => setNewAssignment({ ...newAssignment, due_date: date ? date.toISOString().split('T')[0] : '' })}
+                        setDate={(date) => setNewAssignment({ ...newAssignment, due_date: date ? toLocalDateString(date) : '' })}
                         className="w-full"
                       />
                     </div>
